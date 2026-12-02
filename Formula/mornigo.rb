@@ -1,13 +1,13 @@
 class Mornigo < Formula
   desc "Mornigo read-only SD card synchronisation client"
   homepage "https://mornigo.com"
-  url "https://github.com/fgrzelak/homebrew-mornigo/releases/download/v0.2.2/mornigo-0.2.2.mjs"
-  sha256 "d6c895727e9e78e703ebb4736012a8796dddc0ebae17b339388576f8b6b0d0fc"
-  version "0.2.2"
+  url "https://github.com/fgrzelak/homebrew-mornigo/releases/download/v0.2.3/mornigo-0.2.3.mjs"
+  sha256 "b69fc38c6bbb39923a88527fd59572cd159c85c9178bdc0939c8b8f5504c5cf7"
+  version "0.2.3"
   depends_on :macos
   depends_on "node@24"
   def install
-    libexec.install "mornigo-0.2.2.mjs" => "mornigo.mjs"
+    libexec.install "mornigo-0.2.3.mjs" => "mornigo.mjs"
     (bin/"mornigo").write <<~SH
       #!/bin/sh
       exec "#{Formula["node@24"].opt_prefix}/bin/node" "#{libexec}/mornigo.mjs" --homebrew "#{HOMEBREW_PREFIX}/bin/brew" "$@"
@@ -22,6 +22,6 @@ class Mornigo < Formula
     stop_timeout 15
   end
   test do
-    assert_match "0.2.2", shell_output("#{bin}/mornigo --version")
+    assert_match "0.2.3", shell_output("#{bin}/mornigo --version")
   end
 end

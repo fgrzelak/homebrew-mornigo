@@ -43,6 +43,19 @@ Notifications cover actual transfers, import results and errors requiring action
 Empty/no-new-night scans remain quiet. Delivery depends on macOS notification
 settings and Focus; the sender and icon are controlled by macOS.
 
+## Terminal output and diagnostics
+
+Terminal commands show readable results and next steps. Errors and interactive
+prompts use stderr; successful results use stdout. Colors are only used in a
+terminal and respect NO_COLOR. Background service events stay in JSON format.
+
+For scripts or diagnostics, request structured events explicitly:
+
+```sh
+mornigo --json status
+mornigo --json --version
+```
+
 ## Updates
 
 ```sh
